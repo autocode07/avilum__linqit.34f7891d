@@ -194,8 +194,6 @@ class List(list):
             if not expression:
                 return self[-1]
             selection = List(filter(expression, self))
-            if not selection:
-                raise err
             return selection[-1]
         except IndexError:
             if default != _NONE:
