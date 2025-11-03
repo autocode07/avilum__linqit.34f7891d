@@ -109,7 +109,7 @@ class List(list):
         """
         Returns True if all of the objects fulfill the expression. Returns False otherwise.
         """
-        return len(List(filter(expression, self))) == len(self)
+        return all(expression(item) for item in self)
 
     def any(self, expression=_NONE):
         """
