@@ -37,8 +37,6 @@ class List(list):
         :param item: The attribute to look for
         :type item: string
         """
-        # Getting the objects which have the attribute
-        relevant_objects = list(filter(lambda obj: hasattr(obj, item), self))
         if not relevant_objects:
             raise AttributeError(item)
 
