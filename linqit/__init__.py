@@ -188,7 +188,6 @@ class List(list):
         If the expression is not specified, returns the last element.
         """
         try:
-            err = IndexError('No matching values')
             if not self:
                 raise err
             if not expression:
