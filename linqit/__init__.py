@@ -138,7 +138,7 @@ class List(list):
         Returns a distincted list, with no duplications between the object.
         Please make sure the __hash__ method is implemented.
         """
-        return List(set(self))
+        return List(list(set(self)))
 
     def except_for(self, expression):
         """
