@@ -76,13 +76,6 @@ class List(list):
         return sum(self)
 
     @property
-    def min(self):
-        """
-        Returns lowest value in the sequence.
-        """
-        return min(self)
-
-    @property
     def max(self):
         """
         Returns highest value in the sequence.
@@ -139,12 +132,6 @@ class List(list):
         Please make sure the __hash__ method is implemented.
         """
         return List(set(self))
-
-    def except_for(self, expression):
-        """
-        Contrary to 'where' - Returns all the objects that does not fulfill the expression.
-        """
-        return List(filter(lambda e: not expression(e), self))
 
     def first(self, expression=None, default=_NONE):
         """
@@ -214,12 +201,6 @@ class List(list):
         Returns a list of the values of the expression, from all the wrapped elements.
         """
         return List(map(expression, self))
-
-    def skip(self, count):
-        """
-        Returns a slice of the elements, starting from n index. equivalent to [n:]
-        """
-        return List(self[count:])
 
     def take(self, count):
         """
