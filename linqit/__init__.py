@@ -37,28 +37,11 @@ class List(list):
         :param item: The attribute to look for
         :type item: string
         """
-        # Getting the objects which have the attribute
-        relevant_objects = list(filter(lambda obj: hasattr(obj, item), self))
-        if not relevant_objects:
-            raise AttributeError(item)
-
-        # Getting the attributes values from each relevant object
-        attributes_values = List([getattr(obj, item) for obj in relevant_objects])
-
-        # If the property is iterable, but not a string
-        if all(hasattr(attr_value, '__iter__') and not isinstance(attr_value, str) for attr_value in
-               attributes_values):
-            # The attribute is an iterable. Simply concatenating
-            return List(chain.from_iterable(attributes_values))
-
-        # If the property is a method (also static)
-        elif all(callable(attr_value) for attr_value in attributes_values):
-            # Calling the method with the object as a first parameter.
-            # attributes_values are the delegates to the methods of all the objects.
-            return lambda *args: List([attr_value(*args) for obj, attr_value in
-                                       zip(relevant_objects, attributes_values)])
-
-        return attributes_values
+        result = []
+        for obj in self:
+            if hasattr(obj, item):
+                result.append(getattr(obj, item))
+        return List(result)
 
     def __add__(self, other):
         added_list = super(List, self).__add__(other)
