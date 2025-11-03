@@ -103,7 +103,7 @@ class List(list):
         Returns a sorted list of the elements.
         Make sure to your objects implement the __eq__, __gt__, __lt__, __ne__ methods.
         """
-        return sorted(self)
+        return List(sorted(self))
 
     def all(self, expression):
         """
