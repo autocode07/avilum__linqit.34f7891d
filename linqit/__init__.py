@@ -76,6 +76,7 @@ class List(list):
         return sum(self)
 
     @property
+    @property
     def min(self):
         """
         Returns lowest value in the sequence.
