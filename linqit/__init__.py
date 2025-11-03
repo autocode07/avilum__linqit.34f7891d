@@ -115,8 +115,6 @@ class List(list):
         """
         Returns True if any of the objects fulfill the expression. Returns False otherwise.
         """
-        if not self:
-            return False
         if expression == _NONE:
             return True
         return len(List(filter(expression, self))) > 0
