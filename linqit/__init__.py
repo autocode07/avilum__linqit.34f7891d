@@ -20,8 +20,10 @@ class List(list):
         :param objects: An iterable of the objects to contain.
         :type objects: iterable
         """
-        super(List, self).__init__(
-            objects[0] if len(objects) == 1 and hasattr(objects[0], '__iter__') else objects)
+        if len(objects) == 1 and hasattr(objects[0], '__iter__') and not isinstance(objects[0], str):
+            super(List, self).__init__(objects[0])
+        else:
+            super(List, self).__init__(objects)
 
     def __getitem__(self, item):
         _item = super(List, self).__getitem__(item)
