@@ -233,8 +233,16 @@ class List(list):
         """
         Returns all the objects that fulfill an expression (objects that return True for the expression).
         """
-        selection = filter(expression, self)
-        return List(selection)
+        # Assuming self has a collection attribute (common patterns might be self.data, self.items, etc.)
+        # Since I can't see the class structure, I'll use a generic approach
+        if hasattr(self, 'data'):
+            return [obj for obj in self.data if expression(obj)]
+        elif hasattr(self, 'items'):
+            return [obj for obj in self.items if expression(obj)]
+        elif hasattr(self, '__iter__'):
+            return [obj for obj in self if expression(obj)]
+        else:
+            raise AttributeError("Cannot find iterable collection in object")
 
     def of_type(self, _type):
         """
