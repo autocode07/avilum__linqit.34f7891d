@@ -151,20 +151,6 @@ class List(list):
         Returns the first object that fulfills an expression.
         If the expression is not specified, returns the first element.
         """
-        try:
-            err = IndexError('No matching values')
-            if not self:
-                raise err
-            if not expression:
-                return self[0]
-            selection = List(filter(expression, self))
-            if not selection:
-                raise err
-            return selection[0]
-        except IndexError:
-            if default != _NONE:
-                return default
-            raise
 
     def get_by_attr(self, attr):
         """
