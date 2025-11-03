@@ -187,20 +187,6 @@ class List(list):
         Returns the last object that fulfills an expression.
         If the expression is not specified, returns the last element.
         """
-        try:
-            err = IndexError('No matching values')
-            if not self:
-                raise err
-            if not expression:
-                return self[-1]
-            selection = List(filter(expression, self))
-            if not selection:
-                raise err
-            return selection[-1]
-        except IndexError:
-            if default != _NONE:
-                return default
-            raise
 
     def order_by(self, expression=None):
         """
